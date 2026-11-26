@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Prelims PYQ Quiz — UPSC Previous Year Questions, Year-wise &amp; Topic-wise</title>
+<meta name="description" content="Practice 1,242 real UPSC Civil Services Prelims previous year questions (2011-2025) year-wise and topic-wise, with instant feedback, timers and a 3D interface." />
+<meta name="theme-color" content="#070b18" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20100%20100'%3E%3Crect%20width='100'%20height='100'%20rx='24'%20fill='%230a1020'/%3E%3Cpath%20d='M50%2018%2080%2035v30L50%2082%2020%2065V35Z'%20fill='none'%20stroke='%2338bdf8'%20stroke-width='6'%20stroke-linejoin='round'/%3E%3Cpath%20d='M50%2050%2080%2035M50%2050%2020%2035M50%2050v32'%20stroke='%23a78bfa'%20stroke-width='4'/%3E%3C/svg%3E" />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- animated 3D backdrop -->
+<canvas id="bg3d" aria-hidden="true"></canvas>
+<div class="aurora" aria-hidden="true"><span></span><span></span><span></span></div>
+<div class="grain" aria-hidden="true"></div>
+
+<header class="topbar">
+  <a class="brand" href="#" data-nav="home">
+    <span class="brand-mark"><i></i><i></i><i></i></span>
+    <span class="brand-text">Prelims<b>PYQ</b></span>
+  </a>
+  <nav class="topnav">
+    <button class="navlink" data-nav="home">Home</button>
+    <button class="navlink" data-nav="years">Years</button>
+    <button class="navlink" data-nav="subjects">Topics</button>
+    <button class="navlink" data-nav="mocks">Full Papers</button>
+  </nav>
+  <div class="topbar-right">
+    <span class="pill" id="bankPill">1,242 questions</span>
+    <button class="icon-btn" id="motionBtn" title="Toggle background animation" aria-label="Toggle background animation">
+      <span id="motionIcon">◉</span>
+    </button>
+  </div>
+</header>
+
+<main id="app">
+
+  <!-- ============ HOME ============ -->
+  <section class="view is-active" id="view-home">
+    <div class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="dot"></span>UPSC Civil Services · Prelims · 2011 – 2025</p>
+        <h1 class="hero-title">
+          <span class="line">Every Prelims question</span>
+          <span class="line grad">from the last 15 years.</span>
+        </h1>
+        <p class="hero-sub">1,242 real previous year questions, sorted by year and by topic. Instant answers, timed modes, streaks and a score you can actually track.</p>
+        <div class="hero-cta">
+          <button class="btn btn-primary tilt" data-nav="years">
+            <span>Start practising</span><span class="btn-arrow">→</span>
+          </button>
+          <button class="btn btn-ghost tilt" data-quick="rapid">Rapid fire · 20 Qs</button>
+        </div>
+        <div class="stat-strip">
+          <div class="stat"><b id="statQ">1,242</b><span>Questions</span></div>
+          <div class="stat"><b>15</b><span>Years</span></div>
+          <div class="stat"><b>8</b><span>Subjects</span></div>
+          <div class="stat"><b id="statT">95</b><span>Topics</span></div>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="scene">
+          <div class="cube c1"><i class="f f1"></i><i class="f f2"></i><i class="f f3"></i><i class="f f4"></i><i class="f f5"></i><i class="f f6"></i></div>
+          <div class="cube c2"><i class="f f1"></i><i class="f f2"></i><i class="f f3"></i><i class="f f4"></i><i class="f f5"></i><i class="f f6"></i></div>
+          <div class="cube c3"><i class="f f1"></i><i class="f f2"></i><i class="f f3"></i><i class="f f4"></i><i class="f f5"></i><i class="f f6"></i></div>
+          <div class="ring r1"></div>
+          <div class="ring r2"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="mode-grid">
+      <button class="mode-card tilt" data-nav="years" style="--accent:#38bdf8">
+        <span class="mode-icon" data-icon="calendar"></span>
+        <h3>Year-wise</h3>
+        <p>Pick a paper from 2011 to 2025 and go through it question by question.</p>
+        <span class="mode-meta">15 papers <b>→</b></span>
+      </button>
+      <button class="mode-card tilt" data-nav="subjects" style="--accent:#a78bfa">
+        <span class="mode-icon" data-icon="target"></span>
+        <h3>Topic-wise</h3>
+        <p>Drill one subject, or one narrow topic inside it, until it is muscle memory.</p>
+        <span class="mode-meta">8 subjects · 76 topics <b>→</b></span>
+      </button>
+      <button class="mode-card tilt" data-nav="mocks" style="--accent:#fbbf24">
+        <span class="mode-icon" data-icon="doc"></span>
+        <h3>Full Paper Mock</h3>
+        <p>Sit the 2025, 2024 or 2023 paper end to end, then review every miss.</p>
+        <span class="mode-meta">3 full papers <b>→</b></span>
+      </button>
+      <button class="mode-card tilt" data-quick="rapid" style="--accent:#34d399">
+        <span class="mode-icon" data-icon="bolt"></span>
+        <h3>Rapid Fire</h3>
+        <p>20 random questions from the whole bank. Twenty seconds each.</p>
+        <span class="mode-meta">Mixed <b>→</b></span>
+      </button>
+    </div>
+
+    <div class="home-foot">
+      <div class="best-card">
+        <h4>Your best runs</h4>
+        <div id="bestList" class="best-list"><p class="muted">No attempts yet. Your first quiz sets the benchmark.</p></div>
+      </div>
+      <div class="tips-card">
+        <h4>How scoring works</h4>
+        <ul class="tips">
+          <li><b>+1</b> per correct answer, <b>0</b> for a miss — UPSC style, no negative marking here.</li>
+          <li>Answer keys are the official UPSC keys, cross-checked question by question.</li>
+          <li>Every attempt is saved on your device, so progress survives a refresh.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ YEAR PICKER ============ -->
+  <section class="view" id="view-years">
+    <div class="view-head">
+      <button class="back" data-nav="home">← Home</button>
+      <h2 id="yearsTitle">Choose a year</h2>
+      <p class="view-sub" id="yearsSub">Every question from that year's Prelims paper, in paper order.</p>
+    </div>
+    <div class="year-grid" id="yearGrid"></div>
+  </section>
+
+  <!-- ============ SUBJECT PICKER ============ -->
+  <section class="view" id="view-subjects">
+    <div class="view-head">
+      <button class="back" data-nav="home">← Home</button>
+      <h2>Choose a subject</h2>
+      <p class="view-sub">Subject and topic sorting follows the official PYQ compilation, 2011 – 2022.</p>
+    </div>
+    <div class="subject-grid" id="subjectGrid"></div>
+  </section>
+
+  <!-- ============ TOPIC PICKER ============ -->
+  <section class="view" id="view-topics">
+    <div class="view-head">
+      <button class="back" data-nav="subjects">← Subjects</button>
+      <h2 id="topicsTitle">Topics</h2>
+      <p class="view-sub" id="topicsSub"></p>
+    </div>
+    <div class="topic-list" id="topicList"></div>
+  </section>
+
+  <!-- ============ SETUP ============ -->
+  <section class="view" id="view-setup">
+    <div class="view-head">
+      <button class="back" id="setupBack">← Back</button>
+      <h2 id="setupTitle">Set up your quiz</h2>
+      <p class="view-sub" id="setupSub"></p>
+    </div>
+    <div class="setup-card">
+      <div class="setup-row">
+        <span class="setup-label">Questions</span>
+        <div class="chips" id="countChips">
+          <button class="chip" data-count="10">10</button>
+          <button class="chip" data-count="20">20</button>
+          <button class="chip" data-count="30">30</button>
+          <button class="chip is-on" data-count="all">All</button>
+        </div>
+      </div>
+      <div class="setup-row">
+        <span class="setup-label">Timer per question</span>
+        <div class="chips" id="timerChips">
+          <button class="chip is-on" data-timer="0">Off</button>
+          <button class="chip" data-timer="30">30s</button>
+          <button class="chip" data-timer="60">60s</button>
+        </div>
+      </div>
+      <div class="setup-row">
+        <span class="setup-label">Order</span>
+        <div class="chips" id="orderChips">
+          <button class="chip is-on" data-order="shuffle">Shuffled</button>
+          <button class="chip" data-order="paper">Paper order</button>
+        </div>
+      </div>
+      <div class="setup-foot">
+        <p class="setup-count"><b id="setupCount">99</b> questions ready</p>
+        <button class="btn btn-primary" id="startBtn">Begin <span class="btn-arrow">→</span></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ QUIZ ============ -->
+  <section class="view" id="view-quiz">
+    <div class="quiz-top">
+      <button class="back" id="quitBtn">✕ Quit</button>
+      <div class="quiz-label" id="quizLabel">Year 2025</div>
+      <div class="quiz-stats">
+        <span class="qstat" title="Current streak"><i data-icon="flame"></i><b id="streakNum">0</b></span>
+        <span class="qstat" title="Score"><i data-icon="check"></i><b id="scoreNum">0</b></span>
+        <span class="qstat" id="timerStat" title="Time left"><i data-icon="clock"></i><b id="timerNum">—</b></span>
+      </div>
+    </div>
+    <div class="progress-rail"><div class="progress-fill" id="progressFill"></div></div>
+
+    <div class="quiz-stage">
+      <article class="qcard" id="qcard">
+        <div class="qcard-head">
+          <span class="qmeta" id="qMeta">Q 1 of 20</span>
+          <span class="qchips" id="qChips"></span>
+        </div>
+        <div class="qtext" id="qText"></div>
+        <div class="options" id="options"></div>
+        <div class="feedback" id="feedback" hidden>
+          <div class="fb-icon" id="fbIcon">✓</div>
+          <div class="fb-body">
+            <p class="fb-title" id="fbTitle">Correct</p>
+            <p class="fb-text" id="fbText"></p>
+          </div>
+        </div>
+        <div class="qcard-foot">
+          <button class="btn btn-ghost" id="skipBtn">Skip</button>
+          <button class="btn btn-primary" id="nextBtn" disabled>Next <span class="btn-arrow">→</span></button>
+        </div>
+      </article>
+    </div>
+    <p class="kbd-hint">Keys: <kbd>1</kbd>–<kbd>4</kbd> or <kbd>A</kbd>–<kbd>D</kbd> to answer · <kbd>Enter</kbd> for next</p>
+  </section>
+
+  <!-- ============ RESULT ============ -->
+  <section class="view" id="view-result">
+    <div class="result-hero">
+      <div class="ring-wrap">
+        <svg class="score-ring" viewBox="0 0 200 200" aria-hidden="true">
+          <defs>
+            <linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#38bdf8" /><stop offset="100%" stop-color="#a78bfa" />
+            </linearGradient>
+          </defs>
+          <circle class="ring-bg" cx="100" cy="100" r="86"></circle>
+          <circle class="ring-fg" id="ringFg" cx="100" cy="100" r="86"></circle>
+        </svg>
+        <div class="ring-center">
+          <b id="scorePct">0%</b>
+          <span id="scoreFrac">0 / 0</span>
+        </div>
+      </div>
+      <div class="result-copy">
+        <p class="eyebrow" id="resultKicker">Quiz complete</p>
+        <h2 id="resultTitle">Solid run</h2>
+        <p class="result-sub" id="resultSub"></p>
+        <div class="result-stats">
+          <div class="rstat"><b id="rsCorrect">0</b><span>Correct</span></div>
+          <div class="rstat"><b id="rsWrong">0</b><span>Wrong</span></div>
+          <div class="rstat"><b id="rsSkip">0</b><span>Skipped</span></div>
+          <div class="rstat"><b id="rsStreak">0</b><span>Best streak</span></div>
+          <div class="rstat"><b id="rsTime">0s</b><span>Total time</span></div>
+        </div>
+        <div class="result-actions">
+          <button class="btn btn-primary" id="retryWrongBtn">Retry the misses</button>
+          <button class="btn btn-ghost" id="againBtn">Same set again</button>
+          <button class="btn btn-ghost" data-nav="home">Home</button>
+        </div>
+      </div>
+    </div>
+    <div class="review-wrap">
+      <h3 class="review-head">Answer review <span id="reviewCount"></span></h3>
+      <div id="reviewList" class="review-list"></div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-foot">
+  <p>Question bank compiled from UPSC Civil Services Preliminary Examination papers, 2011 – 2025. Answer keys follow the official UPSC keys. Built as a static site — no account, no tracking, everything stays in your browser.</p>
+</footer>
+
+<canvas id="fxCanvas" aria-hidden="true"></canvas>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
